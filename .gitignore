@@ -1,0 +1,18 @@
+# Rust build artifacts
+target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local omc state (don't commit personal tooling state)
+.omc/
+
+# Optional: ignore lockfile for binary crate (uncomment if you want to commit it)
+# Cargo.lock

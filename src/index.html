@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tushare中转站可用性验证 闲鱼店铺:tushare量化数据站</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAHtElEQVR42u3WBbfmVRXA4fMFYBBGYXRQRlDxk4iAgS12YIuBGB/H7sAWG+zuxu7A7tiey11TzB3u+84bJ/Zz1nre9WfNmhv7f/aPKWWic9+XRcCmFWe759KX/i9gNDbXwoMgLLb0/w3IwsZbfAhLD+SIwaUv+U8Ad8zygwhYfBCCoZf/3wGsZrjFv0/9oYH1GmP5X/yvADbD8oMIWHwQgi6W/58BtGH5QQQaLP/19ZsDXdjy8v8jgL4IAAjAZs+9r/97AH2y/CACG1j+F9UvDgxhAwH4WwBjsPwgApYfRGClAPw1gDGttvzX1S8CDM3ygwgsd+513V8CmIPlBxFYNAB/DmAuiwfghfUvAFOx/CAC+wXgTwHMyfKDCAgACMDtA/CCPwYwtz2X/5L6B0AOewTgDwHkIAAgAAIA6QNwyfN/H0AuAgACIACQPAC3BpCLAIAAlHLx824NIJcTAvC7AHIRABCAnQD8NoBcBACyB8AgIHEELr72NwHkJAAgAEDKANzz2l8HkJMAQOoAPPdXAeQkACAAQNIA/DKAnAQAUgfgOfUBSKkG4BcB5FSO1A8gJwGA3AH4eQA5lSPPrg9ASjUAPwsgJwEAAQCSBuCnAeRUjjyrPgAplYvqB5BTDcBPAshJACB3AH4cMLv9Tta5lIueWR9gUsuebPMRACx+4hDUAPwoYCbrOhlmJQBY/sQREAAEIHMA7vGMHwbMYFNn5pkJAJZfAMDyJw3ADwJGta0z6/wEAAFIHYCnfz9gRNs8s85QALD8AgCWP2kAbgkYRZvln3eeAoDlzxyAuz/tloARtDozz7QG4HsBvWu3/HPPVQCw/LkD8N2AXrVd/vnnKwBY/qTLvxuAa+oDdKjZ8ieacQ3AdwJ60275c81ZALD8AgCWP+O8y4XXfDugBy1P1pkLAOkDkHnm5cKn1gdorNnyJ597DcC3Alpq+k//5LMXACx/7gB8M6CFtstv/jsEgHQBMPsTA/CU+gBb1mz5zf4kNQDfCNimpv/0N/+TlMP1A7al5TH/UwkAlj93AL4esA3tlt/sT6ccfnJ9gA1rtvxmf4dqAL4WsEntlt/s9yMATLn8AiAAWH72D8BXAzah3fKb/aLK4SfVB1izZstv9kspd6sfsE6tjtkvrwbgKwHr0vKY//IEAMsvADBuAMx+lQA88csBq2q2/Ga/EgFY8EKbieWfNABfCnYtfvHMatmZbSYA5r8qAVjhEpub5ReA5JfY3Cz/0AG46xO+GFmt65jd9k7m+7oJxfK7mJZfAATABe16+QVgYwH4QmSz2UtqbuY6DgFwWS1/6gA8/vORzVYurZmZ4wCK5Xd5Lb8ACIBL3NXyC8DWAvC5yKTNRTarLDMbTTlUPzJpdcxp3lmNrBx6XH1IptnFNqOpZjSDGoDPRjZN/+9mPkPPZjYC4KKLowCIgMtu+ZMG4DORUQ/HPPqbQzbl0GPrQ1JdRCD5LDLfvx7UAHw6MusjAjlnkP3u9aAYQu4IZA4fNQAX1A/6iECm39md60MNwKeCXX1EYP7f1V3rR7ngMfWBY7qIwMS/pzvWFwFIGAHLzwkB+GRwqj4iMM/v5U71SQASRWC2mLGWAHwiOL0+IjD27+Ee9UsAkkTA8rN3AK6uD+yriwgM9rO7N/0r51/98WAxPZxRfmb3ZQwCMHEERgoVAiACa1wwy8+CAfhYsLw+ItDfz+dujKWc/+j6wBnpIgId/VzuxHgEYLIIWH6WDMDNwWr6iMDNzb8/4xGAiSJg+TmDANwUrEfO5ffeR1bu8qibgvXJdLzv8QmACFj+3AH4aLB+8wfAO56BAIiA5RcARMDy5wzAIz8SbNY0y+9dTkcARMDy5w7Ah4PtGDsA3t+MBEAELL8AIAKWP2UA7vyIDwXbN8LxnuYnACJg+QUAERCApAH4YNBWf8vvnWQhACJg+VMH4OH1gS40X37vIJ0a" />
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    background: #f5f5f5; margin: 0; padding: 0; color: #333;
+    overflow: hidden;
+  }
+  #app { display: flex; flex-direction: column; height: 100vh; padding: 22px 26px; }
+  label { display: block; font-size: 14px; margin: 14px 0 6px; font-weight: 700; }
+  input[type=text], select {
+    width: 100%; padding: 10px 12px; border: 1px solid #d0d0d0;
+    border-radius: 5px; font-size: 14px; outline: none; font-family: inherit;
+    background: #fff;
+  }
+  input[type=text]:focus, select:focus { border-color: #0078D4; }
+  button {
+    margin-top: 18px; background: #0078D4; color: #fff; border: none;
+    padding: 11px 30px; font-size: 16px; border-radius: 5px; cursor: pointer;
+    font-weight: 700; letter-spacing: 2px; transition: background .15s; align-self: flex-start;
+  }
+  button:hover:not(:disabled) { background: #005A9E; }
+  button:disabled { background: #9bb8d3; cursor: not-allowed; }
+  .history-row { display: flex; align-items: center; gap: 10px; }
+  .history-select { flex: 1 1 auto; width: auto; min-width: 0; }
+  .clear-btn {
+    margin-top: 0; flex: 0 0 auto; align-self: center;
+    padding: 9px 22px; font-size: 14px; letter-spacing: 1px;
+    background: #C0392B;
+  }
+  .clear-btn:hover:not(:disabled) { background: #962D22; }
+  .status { margin-top: 14px; font-size: 14px; font-weight: 700; flex: 0 0 auto; }
+  .status.ok { color: #00A000; }
+  .status.err { color: #C00000; }
+  .status.info { color: #808080; }
+  .result-wrap { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 16px; }
+  .result-label { font-size: 14px; font-weight: 700; flex: 0 0 auto; }
+  pre.result {
+    flex: 1 1 auto; margin-top: 8px; background: #1e1e1e; color: #d4d4d4; padding: 16px;
+    border-radius: 6px; overflow: auto; font-size: 13px;
+    line-height: 1.55; white-space: pre-wrap; word-break: break-all;
+    font-family: "Consolas", "Courier New", monospace;
+  }
+  .hint { font-size: 12px; color: #999; margin-top: 10px; flex: 0 0 auto; }
+</style>
+</head>
+<body>
+<div id="app">
+  <label>URL</label>
+  <input type="text" v-model="url" placeholder="http://...">
+
+  <label>Token</label>
+  <input type="text" v-model="token" placeholder="请输入 token">
+
+  <label>历史记录</label>
+  <div class="history-row">
+    <select class="history-select" v-model="selectedHistory" @change="applyHistory">
+      <option value="">— 选择历史记录 —</option>
+      <option v-for="h in history" :key="h.time" :value="h.time">
+        {{ h.success ? '[成功]' : '[失败]' }} {{ h.time }} | {{ truncate(h.url, 30) }} | token:{{ truncate(h.token, 6) }}
+      </option>
+    </select>
+    <button type="button" class="clear-btn" @click="clearHistory">清除</button>
+  </div>
+
+  <button @click="verify" :disabled="cooling || !url.trim() || !token.trim()">
+    {{ cooling ? '验证中…' : '验  证' }}
+  </button>
+
+  <div class="status" :class="statusClass">{{ status }}</div>
+
+  <div class="result-wrap">
+    <div class="result-label">返回结果</div>
+    <pre class="result">{{ result || '(暂无数据)' }}</pre>
+  </div>
+
+  <div class="hint">历史记录保存在本地，不会上传。</div>
+</div>
+
+<script>
+const { createApp } = Vue;
+createApp({
+  data() {
+    return {
+      url: '',
+      token: '',
+      status: '● 就绪 — 请填写 URL 和 Token 后点击验证',
+      statusClass: 'info',
+      result: '',
+      cooling: false,
+      history: [],
+      selectedHistory: '',
+    };
+  },
+  mounted() {
+    const saved = localStorage.getItem('tushare_history');
+    if (saved) {
+      try { this.history = JSON.parse(saved); } catch (e) {}
+    }
+  },
+  methods: {
+    truncate(s, n) { return s.length > n ? s.slice(0, n) + '…' : s; },
+    applyHistory() {
+      const h = this.history.find(x => x.time === this.selectedHistory);
+      if (h) { this.url = h.url; this.token = h.token; }
+    },
+    async verify() {
+      if (this.cooling) return;
+      if (!this.url.trim()) { this.setStatus('● 请填写 URL', 'err'); return; }
+      if (!this.token.trim()) { this.setStatus('● 请填写 Token', 'err'); return; }
+
+      this.cooling = true;
+      this.setStatus('● 正在验证,请稍候…', 'info');
+      this.result = '';
+
+      try {
+        const resp = await fetch('/api/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: this.url.trim(), token: this.token.trim() })
+        });
+        const data = await resp.json();
+        this.result = this.formatResult(data);
+        this.setStatus('● ' + data.status_text, data.success ? 'ok' : 'err');
+        this.saveHistory(data.success);
+      } catch (e) {
+        this.setStatus('● 请求失败: ' + e, 'err');
+        this.result = '';
+      } finally {
+        setTimeout(() => { this.cooling = false; }, 1500);
+      }
+    },
+    formatResult(data) {
+      const mark = data.success ? '✓ 成功' : '✗ 失败';
+      const now = new Date().toLocaleString('zh-CN');
+      const tokenShort = this.token.length > 8 ? this.token.slice(0, 8) : this.token;
+      return `[${mark}]\n时间: ${now}\nURL: ${this.url}\nToken: ${tokenShort}...\n状态: ${data.status_text}\n\n----- 返回数据 -----\n${data.body || '(无返回内容)'}`;
+    },
+    setStatus(text, cls) {
+      this.status = text;
+      this.statusClass = cls;
+    },
+    saveHistory(success) {
+      const item = {
+        url: this.url,
+        token: this.token,
+        success,
+        time: new Date().toLocaleString('zh-CN')
+      };
+      const idx = this.history.findIndex(h => h.url === item.url && h.token === item.token);
+      if (idx >= 0) { this.history[idx] = item; }
+      else { this.history.unshift(item); }
+      if (this.history.length > 5) this.history = this.history.slice(0, 5);
+      localStorage.setItem('tushare_history', JSON.stringify(this.history));
+    },
+    clearHistory() {
+      this.history = [];
+      this.selectedHistory = '';
+      localStorage.removeItem('tushare_history');
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
